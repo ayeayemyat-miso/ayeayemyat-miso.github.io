@@ -45,9 +45,22 @@ h3{font-size:1.4rem;margin-bottom:.6rem}
 footer{border-top:1px solid var(--line);padding:2.5rem 0}
 footer p{margin:0;font-size:1.15rem}
 
+.report .top{padding:2rem 0 3.5rem}
+.back{margin:0 0 2.75rem}.back a{color:#d8e6ec}
+.report .top h1{font-size:clamp(2.2rem,5.5vw,3.6rem)}
+.block{padding-top:4rem;padding-bottom:1rem}
+.figures.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.four dt{font-size:2.3rem}
+figure{margin:2.5rem 0 0}
+figcaption{margin-top:.9rem;max-width:62ch}
+figure:last-child{margin-bottom:3.5rem}
+.steps{margin:1.5rem 0;padding-left:1.4rem;max-width:66ch}
+.steps li{margin-bottom:.9rem;padding-left:.35rem}
+.strong{font-weight:600}
+
 @media (max-width:48rem){
   .top{padding:3.5rem 0 3rem}
-  .project,.cols,.figures{grid-template-columns:minmax(0,1fr)}
+  .project,.cols,.figures,.figures.four{grid-template-columns:minmax(0,1fr)}
   .project{gap:1.25rem;padding:2.25rem 0}
   #projects{padding-top:3rem}
 }

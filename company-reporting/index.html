@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample report: Company Performance &amp; Risk | Aye Aye Myat</title>
+<meta name="description" content="Sample monthly report for November 2026 on 20 US-listed companies: Power BI pages, data checks, approval step and an Excel workbook to download.">
+<meta property="og:title" content="Sample report: Company Performance &amp; Risk">
+<meta property="og:description" content="November 2026, 20 US-listed companies. Power BI pages and an Excel workbook to download.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a2f41'/%3E%3Cpath d='M7 23V16h4v7zM14 23V11h4v12zM21 23V7h4v16z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="report">
+<a class="skip" href="#results">Skip to results</a>
+<header class="top">
+  <div class="wrap">
+    <p class="back"><a href="../">Aye Aye Myat, home page</a></p>
+    <h1>Company Performance &amp; Risk</h1>
+    <p class="lead">Sample report, November 2026</p>
+    <p class="intro">A month-end report on 20 US-listed companies: what changed in their results, which ones need a closer look, and how much an equal-weight portfolio of them could lose on a bad day.</p>
+    <p class="links">
+      <a class="button" href="Company_Report_2026-11_sample.xlsx" download>Download the Excel report</a>
+      <a class="plain" href="https://github.com/ayeayemyat-miso/Company-Performance-Risk-Reporting">Code on GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main>
+<section id="results" class="wrap block" aria-labelledby="h-results">
+  <h2 id="h-results">Main results</h2>
+  <dl class="figures four">
+    <div><dt>19 of 20</dt><dd>companies had higher revenue than in the same quarter a year earlier</dd></div>
+    <div><dt>9</dt><dd>companies are on the review list. Four have a high alert: Abbott, Johnson &amp; Johnson, Linde and Pfizer</dd></div>
+    <div><dt>1.12%</dt><dd>one-day 95% VaR of the portfolio in US dollars: a larger loss is expected on about 1 day in 20. It happened on 14 of the last 250 days, against 12.5 expected</dd></div>
+    <div><dt>99 to 35</dt><dd>range of my Financial Strength Score, from NVIDIA to Pfizer. 18 of 20 companies had enough data for a score</dd></div>
+  </dl>
+</section>
+
+<section class="wrap block" aria-labelledby="h-pages">
+  <h2 id="h-pages">The Power BI report</h2>
+  <p class="note">Pictures of the five report pages. Select one to see it full size.</p>
+
+  <figure>
+    <a class="shot" href="overview.webp"><img src="overview.webp" width="1340" height="749" alt="Overview page: five headline figures, a table of 20 companies and the review list"></a>
+    <figcaption><strong>Overview.</strong> Every company's revenue, growth and margin, and why nine of them are on the review list. Margin is operating margin, or pre-tax margin for the six companies that do not report operating income.</figcaption>
+  </figure>
+  <figure>
+    <a class="shot" href="company-detail.webp"><img src="company-detail.webp" width="1340" height="749" loading="lazy" alt="Company detail page for Johnson &amp; Johnson: revenue and margin by quarter, ratios against last year and the sector"></a>
+    <figcaption><strong>Company detail.</strong> Ten ratios against last year and the sector. The written comment splits the profit change into sales growth and margin. The 12-month share return includes dividends. A missing bar means the quarter could not be worked out reliably, so it is left empty. The margin line has no marker for that quarter.</figcaption>
+  </figure>
+  <figure>
+    <a class="shot" href="market-risk.webp"><img src="market-risk.webp" width="1340" height="749" loading="lazy" alt="Market risk page: volatility, beta and VaR by company, and portfolio VaR over 24 months in dollars and euro"></a>
+    <figcaption><strong>Market risk.</strong> Volatility, beta and VaR for each company, and a test of the portfolio VaR against what happened. Returns include dividends. Beta uses one year of daily returns against an S&amp;P 500 fund. Several are near or below zero this year; in the year before, all were above zero.</figcaption>
+  </figure>
+  <figure>
+    <a class="shot" href="financial-strength.webp"><img src="financial-strength.webp" width="1340" height="749" loading="lazy" alt="Financial strength page: score from 0 to 100 for each company with points in five areas"></a>
+    <figcaption><strong>Financial strength.</strong> A score from 0 to 100 built from five areas, using my own rules. It is not a credit rating. The full list of weak points is in the workbook.</figcaption>
+  </figure>
+  <figure>
+    <a class="shot" href="data-quality.webp"><img src="data-quality.webp" width="1340" height="749" loading="lazy" alt="Data quality page: 12 checks passed, 5 warnings, none failed, and a table with the detail of the warnings"></a>
+    <figcaption><strong>Data quality.</strong> The five warnings and some of the passed checks. All 17 are in the workbook.</figcaption>
+  </figure>
+</section>
+
+<section class="band" aria-labelledby="h-control">
+  <div class="wrap">
+    <h2 id="h-control">From filings to an approved report</h2>
+    <ol class="steps">
+      <li><strong>Collect.</strong> Company accounts come from SEC filings, share prices from Yahoo Finance and exchange rates from the European Central Bank.</li>
+      <li><strong>Check.</strong> 17 data checks run. Nine are critical, such as a missing company or a balance sheet that does not balance: if one fails, the run stops and no report is made. The other eight give warnings for a person to read.</li>
+      <li><strong>Calculate.</strong> Python and SQL must agree on growth, margins and scores. The Excel workbook works out its ratios and scores again with live formulas, and all 200 match Python. All three start from the same cleaned figures, so this finds formula mistakes, not a wrong item taken from a filing.</li>
+      <li><strong>Approve.</strong> A person reads the workbook and the warnings, then approves or rejects the run. The Power BI files are released only after approval. A file that was changed after the run is refused. I approved this sample myself. The decision is kept in the run log, not in the workbook.</li>
+    </ol>
+    <p class="also">For November 2026, 12 checks passed, 5 gave warnings and none failed.</p>
+  </div>
+</section>
+
+<section class="wrap cols">
+  <div>
+    <h2>The Excel workbook</h2>
+    <p>The workbook from the approved November run, with 11 sheets. It includes growth and margin analysis, ratios, sector position, market risk, the review list and the comparison between Excel and Python.</p>
+    <p>Share prices are not included, only the returns and risk measures calculated from them.</p>
+    <p><a class="strong" href="Company_Report_2026-11_sample.xlsx" download>Download the Excel report</a> <span class="note">(.xlsx, 63 KB)</span></p>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <p>This is a personal project, built in December 2026 with AI coding assistance. It uses public data and is for education only, not investment advice.</p>
+    <p>The companies were chosen by hand and are large and successful today, so the portfolio return looks better than it should.</p>
+    <p>NVIDIA filed its October quarter in December, so this report shows its July quarter. Medtronic&rsquo;s growth of 13.7% compares 97 days with 90.</p>
+    <p>The VaR did not pass its test every month. The number of larger losses was too high or too low at 4 of the last 24 month-ends in dollars, and at 16 of 24 in euro.</p>
+    <p class="tech">Python, SQL (PostgreSQL), Excel, Power BI</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="../#projects">See my other projects</a> or <a href="https://www.linkedin.com/in/aye-aye-myat-7b9818121">message me on LinkedIn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
